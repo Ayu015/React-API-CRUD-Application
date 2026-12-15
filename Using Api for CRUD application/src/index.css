@@ -34,7 +34,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --text: #9ca3af;
+    --text: #080909;
     --text-h: #f3f4f6;
     --bg: #16171d;
     --border: #2e303a;
@@ -73,6 +73,7 @@ h2 {
   font-family: var(--heading);
   font-weight: 500;
   color: var(--text-h);
+  color: white;
 }
 
 h1 {
