@@ -1,0 +1,30 @@
+.header{
+  display: flex;
+  justify-content: space-between; 
+  /* margin: 20px; */
+  padding: 10px;
+  background-color: rgba(122, 118, 95, 0.321);
+  
+}
+
+.ul{
+  display: flex;
+  list-style-type: none;
+  width: auto;
+  margin: auto;
+  justify-content: space-around;
+  width: 400px;
+  padding: 20px;
+}
+
+.Link{
+  text-decoration: none;
+  font-size: 20px;
+  
+}
+
+
+img{
+  background-color: antiquewhite;
+}
+
