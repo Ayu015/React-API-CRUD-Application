@@ -1,0 +1,53 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Ayush singh",
+      "age": 22,
+      "email": "ayushsingh1562004@gmail.com"
+    },
+    {
+      "id": 2,
+      "name": "Astha singh",
+      "age": 23,
+      "email": "astha@gmail.com"
+    },
+    {
+      "id": 3,
+      "name": "Rishab singh",
+      "age": 29,
+      "email": "rishab@gmail.com"
+    },
+    {
+      "id": 4,
+      "name": "Rekha singh",
+      "age": 10,
+      "email": "Rekha@gmail.com"
+    },
+    {
+      "id": 5,
+      "name": "Tilak verma",
+      "age": 33,
+      "email": "tillakver@gmail.com"
+    },
+    {
+      "id": 6,
+      "name": "Virat kohli",
+      "age": 39,
+      "email": "vk18@gmail.com"
+    },
+    {
+      "id": 7,
+      "name": "Devesh pandey",
+      "age": 20,
+      "email": "deeveshP@gmail.com"
+    },
+    {
+      "name": "Anjum Khan",
+      "email": "anjumKhan@gmail.com",
+      "age": 30,
+      "id": 8
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
