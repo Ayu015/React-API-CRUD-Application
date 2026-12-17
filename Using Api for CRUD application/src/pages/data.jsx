@@ -11,7 +11,10 @@ import {
 export default function StudentData() {
   const [userData, setuserData] = useState([]);
   const [loading, setLoading] = useState(false);
+
   const [error, setError] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
+  const [ageFilter, setAgeFilter] = useState("all");
   const navigate = useNavigate();
   const url = "http://localhost:3000/users";
 
@@ -30,13 +33,11 @@ export default function StudentData() {
         throw new Error("Failed to fetch users");
       }
 
-
       const data = await response.json();
 
       console.log(response);
       setuserData(data);
       setLoading(false);
-      
     } catch (error) {
       console.error(error);
 
@@ -67,6 +68,25 @@ export default function StudentData() {
     navigate("/edit/" + id);
   };
 
+  const filteredUsers = userData.filter((user) => {
+    const search = searchTerm.trim().toLowerCase();
+
+    // Search condition
+    const matchesSearch =
+      user.name.toLowerCase().includes(search) ||
+      user.email.toLowerCase().includes(search);
+
+    // Age condition
+    const age = Number(user.age);
+
+    const matchesAge =
+      ageFilter === "all" ||
+      (ageFilter === "below18" && age < 18) ||
+      (ageFilter === "18above" && age >= 18);
+
+    return matchesSearch && matchesAge;
+  });
+
   return (
     <div className="min-h-screen bg-gray-100 p-8">
       <div className="max-w-5xl mx-auto bg-white rounded-xl shadow-lg p-6">
@@ -74,6 +94,43 @@ export default function StudentData() {
           <b>
             <u className="text-shadow-black">Student Data List</u>
           </b>
+        </div>
+
+        <div className="mb-5 mt-10 flex">
+          <label htmlFor="searchArea" className="mr-3 pt-3">
+            Search Student:
+          </label>
+          <input
+            type="text"
+            id="searchArea"
+            placeholder="Search by name or email..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="w-50% border border-gray-300 rounded-lg p-3 
+               focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+
+        <div className="mb-5 flex">
+          <label htmlFor="filter" className="mr-3 pt-3">
+            Filter by age:
+          </label>
+          <select
+            value={ageFilter}
+            id="filter"
+            onChange={(e) => setAgeFilter(e.target.value)}
+            className="border border-gray-300 rounded-lg p-3 w-50% text-black "
+          >
+            <option className="text-white" value="all">
+              All Ages
+            </option>
+            <option className="text-white" value="below18">
+              Below 18
+            </option>
+            <option className="text-white" value="18above">
+              18 and Above
+            </option>
+          </select>
         </div>
 
         <div className="overflow-x-auto">
@@ -92,8 +149,12 @@ export default function StudentData() {
                 Try Again
               </button>
             </div>
-          ) : userData.length === 0 ? (
-            <p className="text-center text-gray-500 p-5">No users found.</p>
+          ) : filteredUsers.length === 0 ? (
+            <p className="text-center text-gray-500 p-5">
+              {searchTerm.trim()
+                ? "No matching users found."
+                : "No users found."}
+            </p>
           ) : (
             <table className="w-full border-collapse border border-gray-300">
               <thead>
@@ -117,7 +178,7 @@ export default function StudentData() {
               </thead>
 
               <tbody>
-                {userData.map((data) => (
+                {filteredUsers.map((data) => (
                   <tr
                     key={data.id}
                     className="hover:bg-blue-50 transition duration-200 even:bg-gray-100"

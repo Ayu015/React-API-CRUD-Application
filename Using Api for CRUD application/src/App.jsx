@@ -3,6 +3,7 @@ import "./App.css"
 import UserAdd from "./functions/addData";
 import { NavLink, Route, Routes } from "react-router";
 import EditUser from "./functions/editUser";
+import Dashboard from "./pages/Dashboard";
 
 export default function App(){
 
@@ -15,6 +16,10 @@ export default function App(){
                     
                 </li>
                 <li >
+                    <NavLink to="/list">Student list</NavLink>
+                    
+                </li>
+                <li >
                     <NavLink to="/add">Update User</NavLink>
                     
                 </li>
@@ -22,7 +27,8 @@ export default function App(){
             
 
             <Routes >
-                <Route path="/" element={<StudentData />} />
+                <Route path="/" element={<Dashboard />} />
+                <Route path="/list" element={<StudentData />} />
                 <Route path="/add" element={<UserAdd />} />
                 <Route path="/edit/:id" element={<EditUser />} />
             </Routes>
