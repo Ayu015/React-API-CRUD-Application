@@ -1,8 +1,8 @@
-import StudentData from "./data";
+import StudentData from "./pages/data";
 import "./App.css"
-import UserAdd from "./addData";
+import UserAdd from "./functions/addData";
 import { NavLink, Route, Routes } from "react-router";
-import EditUser from "./editUser";
+import EditUser from "./functions/editUser";
 
 export default function App(){
 

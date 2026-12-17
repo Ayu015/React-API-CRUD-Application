@@ -11,12 +11,14 @@ import {
 export default function StudentData() {
   const [userData, setuserData] = useState([]);
   const [loading, setLoading] = useState(false);
+  const[error, setError]=useState("");
   const navigate = useNavigate();
   const url = "http://localhost:3000/users";
 
   useEffect(() => {
     setLoading(true);
     getUserData();
+    setLoading(false);
   }, []);
 
   async function getUserData() {
@@ -56,7 +58,8 @@ export default function StudentData() {
             <u className="text-shadow-black">Student Data List</u>
           </b>
         </div>
-
+        
+        
         <div className="overflow-x-auto">
           <table className="w-full border-collapse border border-gray-300">
             <thead>
